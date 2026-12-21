@@ -398,8 +398,7 @@
       if (!tick) { tick = true; requestAnimationFrame(upd); }
     }, { passive: true });
   })();
-  // Hier den Link zum geteilten Album eintragen (z. B. Google Fotos, Dropbox oder iCloud mit Upload-Freigabe).
-  var ALBUM_URL = "";
+  var ALBUM_URL = "https://mega.nz/filerequest/aF_H1gUCBYg";
 
   // Hochzeit: 28.05.2027, 13:45 Uhr deutscher Zeit (Sommerzeit, UTC+2)
   var TARGET = new Date("2027-05-28T13:45:00+02:00").getTime();
@@ -437,10 +436,10 @@
   })();
   // Sprachen
   var I18N = {
-    de: { kicker: "Wir heiraten", date: "28. Mai 2027", soon: "Bald ist es soweit!", u_d: "Tage", u_h: "Stunden", u_m: "Minuten", u_s: "Sekunden", done: "Heute ist es soweit!", h_where: "Wo ihr uns findet", ceremony: "Trauung", time: "13:45 Uhr", party: "Feier", route: "Route öffnen", h_album: "Unser Foto-Album", album_text: "Teilt eure schönsten Momente des Tages mit uns. Über den Button könnt ihr eure Bilder direkt hochladen, damit wir sie später alle ansehen können.", upload: "Fotos hochladen", soonlink: "Link folgt in Kürze" },
-    pl: { kicker: "Pobieramy się", date: "28 maja 2027", soon: "Już niedługo!", u_d: "Dni", u_h: "Godzin", u_m: "Minut", u_s: "Sekund", done: "Dzisiaj jest ten dzień!", h_where: "Gdzie nas znajdziecie", ceremony: "Ślub", time: "godz. 13:45", party: "Przyjęcie", route: "Otwórz trasę", h_album: "Nasz album ze zdjęciami", album_text: "Podzielcie się z nami najpiękniejszymi chwilami tego dnia. Przyciskiem poniżej możecie od razu wgrać swoje zdjęcia, abyśmy mogli później obejrzeć je wszystkie.", upload: "Wgraj zdjęcia", soonlink: "Link wkrótce" },
-    en: { kicker: "We are getting married", date: "28 May 2027", soon: "Not long now!", u_d: "Days", u_h: "Hours", u_m: "Minutes", u_s: "Seconds", done: "Today is the day!", h_where: "Where to find us", ceremony: "Ceremony", time: "1:45 pm", party: "Celebration", route: "Open route", h_album: "Our photo album", album_text: "Share your favourite moments of the day with us. Use the button to upload your photos directly, so we can all look at them later.", upload: "Upload photos", soonlink: "Link coming soon" },
-    tr: { kicker: "Evleniyoruz", date: "28 Mayıs 2027", soon: "Çok yakında!", u_d: "Gün", u_h: "Saat", u_m: "Dakika", u_s: "Saniye", done: "Bugün o gün!", h_where: "Bizi nerede bulursunuz", ceremony: "Tören", time: "Saat 13:45", party: "Kutlama", route: "Yol tarifi", h_album: "Fotoğraf albümümüz", album_text: "Günün en güzel anlarını bizimle paylaşın. Aşağıdaki düğmeyle fotoğraflarınızı doğrudan yükleyebilirsiniz, böylece hepsine sonra birlikte bakabiliriz.", upload: "Fotoğraf yükle", soonlink: "Bağlantı yakında" }
+    de: { kicker: "Wir heiraten", date: "28. Mai 2027", soon: "Bald ist es soweit!", u_d: "Tage", u_h: "Stunden", u_m: "Minuten", u_s: "Sekunden", done: "Heute ist es soweit!", h_where: "Wo ihr uns findet", ceremony: "Trauung", time: "13:45 Uhr", party: "Feier", route: "Route öffnen", h_album: "Unser Foto-Album", album_text: "Teilt eure schönsten Momente des Tages mit uns. Über den Button könnt ihr eure Bilder direkt hochladen, damit wir sie später alle ansehen können.", upload: "Erinnerungen teilen", soonlink: "Erinnerungen teilen" },
+    pl: { kicker: "Pobieramy się", date: "28 maja 2027", soon: "Już niedługo!", u_d: "Dni", u_h: "Godzin", u_m: "Minut", u_s: "Sekund", done: "Dzisiaj jest ten dzień!", h_where: "Gdzie nas znajdziecie", ceremony: "Ślub", time: "godz. 13:45", party: "Przyjęcie", route: "Otwórz trasę", h_album: "Nasz album ze zdjęciami", album_text: "Podzielcie się z nami najpiękniejszymi chwilami tego dnia. Przyciskiem poniżej możecie od razu wgrać swoje zdjęcia, abyśmy mogli później obejrzeć je wszystkie.", upload: "Podziel się wspomnieniami", soonlink: "Podziel się wspomnieniami" },
+    en: { kicker: "We are getting married", date: "28 May 2027", soon: "Not long now!", u_d: "Days", u_h: "Hours", u_m: "Minutes", u_s: "Seconds", done: "Today is the day!", h_where: "Where to find us", ceremony: "Ceremony", time: "1:45 pm", party: "Celebration", route: "Open route", h_album: "Our photo album", album_text: "Share your favourite moments of the day with us. Use the button to upload your photos directly, so we can all look at them later.", upload: "Share memories", soonlink: "Share memories" },
+    tr: { kicker: "Evleniyoruz", date: "28 Mayıs 2027", soon: "Çok yakında!", u_d: "Gün", u_h: "Saat", u_m: "Dakika", u_s: "Saniye", done: "Bugün o gün!", h_where: "Bizi nerede bulursunuz", ceremony: "Tören", time: "Saat 13:45", party: "Kutlama", route: "Yol tarifi", h_album: "Fotoğraf albümümüz", album_text: "Günün en güzel anlarını bizimle paylaşın. Aşağıdaki düğmeyle fotoğraflarınızı doğrudan yükleyebilirsiniz, böylece hepsine sonra birlikte bakabiliriz.", upload: "Anıları paylaş", soonlink: "Anıları paylaş" }
   };
   (function language() {
     var root = document.documentElement, chooser = document.getElementById("lang"), sw = document.getElementById("sw");
