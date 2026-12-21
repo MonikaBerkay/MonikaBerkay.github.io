@@ -42,7 +42,6 @@
     overflow-x: hidden;
     background-color: var(--paper);
     background-image: linear-gradient(180deg, #f6eddd 0%, #f3e8d6 100%);
-    background-attachment: fixed;
   }
   .gut {
     padding-left: max(16px, env(safe-area-inset-left, 0px));
@@ -68,8 +67,21 @@
   .fl.bl i { background-image: var(--img-br); transform-origin: 0 100%; --dur: 11s; --del: -7s; }
   @keyframes sway { from { scale: 1; } to { scale: 1.03; } }
   @keyframes grow { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: scale(1); } }
+  @keyframes floral-tl { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -56px, 0); } }
+  @keyframes floral-br { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, 56px, 0); } }
+  @keyframes floral-tr { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -84px, 0); } }
+  @keyframes floral-bl { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, 84px, 0); } }
+  @supports (animation-timeline: scroll(root block)) and (animation-range: 0px 1400px) {
+    .fl.tl { animation: floral-tl 1s linear both; animation-timeline: scroll(root block); animation-range: 0px 1400px; }
+    .fl.br { animation: floral-br 1s linear both; animation-timeline: scroll(root block); animation-range: 0px 1400px; }
+    .fl.tr { animation: floral-tr 1s linear both; animation-timeline: scroll(root block); animation-range: 0px 1400px; }
+    .fl.bl { animation: floral-bl 1s linear both; animation-timeline: scroll(root block); animation-range: 0px 1400px; }
+  }
   main, .foot { position: relative; z-index: 1; }
-  @media (prefers-reduced-motion: reduce) { .fl i { animation: none; } .fl { transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .fl i, .fl, .fl.tl, .fl.br, .fl.tr, .fl.bl { animation: none; }
+    .fl, .fl.tl, .fl.br, .fl.tr, .fl.bl { transform: none; }
+  }
 
   /* Titelbereich */
   .hero {
@@ -95,12 +107,6 @@
     text-transform: uppercase;
     font-weight: 600;
     color: var(--ink);
-  }
-  .kicker::before, .kicker::after {
-    content: "";
-    width: clamp(1.6rem, 8vw, 3.4rem);
-    height: 1px;
-    background: var(--ink);
   }
   .names, .foot p {
     background: linear-gradient(100deg, #8a6a12 0%, #b8901f 22%, #e6c862 38%, #c9a22c 50%, #8a6a12 66%, #b8901f 82%, #8a6a12 100%);
@@ -380,8 +386,9 @@
   // Schleierkraut sanft mit dem Scrollen bewegen, ohne Scroll-Ereignisse zu stapeln
   (function parallax() {
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.CSS && CSS.supports("animation-timeline: scroll(root block)") && CSS.supports("animation-range: 0px 1400px")) return;
     var fx = document.querySelector(".fx"), tick = false;
-    function upd() { tick = false; fx.style.setProperty("--py", Math.min(window.scrollY, 1400)); }
+    function upd() { tick = false; fx.style.setProperty("--py", Math.min(Math.max(window.scrollY, 0), 1400)); }
     window.addEventListener("scroll", function () {
       if (!tick) { tick = true; requestAnimationFrame(upd); }
     }, { passive: true });
