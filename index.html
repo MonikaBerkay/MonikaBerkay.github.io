@@ -455,20 +455,13 @@
       for (var j = 0; j < b.length; j++) b[j].setAttribute("aria-pressed", b[j].getAttribute("data-l") === code ? "true" : "false");
     }
     function choose(code, scroll) {
-      try { localStorage.setItem("hochzeit-lang", code); } catch (e) {}
       apply(code);
       chooser.hidden = true; sw.hidden = false;
       root.classList.remove("choosing");
       if (scroll) window.scrollTo(0, 0);
     }
-    var saved = null;
-    try { saved = localStorage.getItem("hochzeit-lang"); } catch (e) {}
-    if (saved && I18N[saved]) {
-      choose(saved, false);
-    } else {
-      chooser.hidden = false; sw.hidden = true;
-      root.classList.add("choosing");
-    }
+    chooser.hidden = false; sw.hidden = true;
+    root.classList.add("choosing");
     var btns = document.querySelectorAll("[data-l]");
     for (var n = 0; n < btns.length; n++) {
       btns[n].addEventListener("click", function () { choose(this.getAttribute("data-l"), true); });
