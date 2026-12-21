@@ -241,7 +241,8 @@
     color: var(--ink);
     text-wrap: balance;
   }
-  .place h3 .hyphen { font-family: var(--mono); }
+  .place h3 .hyphen { display: inline-block; position: relative; width: 0.3em; color: var(--ink); }
+  .place h3 .hyphen::after { content: ""; position: absolute; top: 0.56em; right: 0; left: 0; height: 1px; background: currentColor; }
   .place .time { margin: 0 0 0.7rem; font-family: var(--serif); font-weight: 600; font-size: 1.5rem; letter-spacing: 0.12em; color: var(--gold); }
   .place address { margin: 0 0 1.7rem; font-style: normal; color: #4a463e; }
   .btn {
@@ -355,7 +356,7 @@
       <div class="places">
         <article class="place">
           <p class="kind" data-i18n="ceremony">Trauung</p>
-          <h3>St.<span class="hyphen">-</span>Kilian<span class="hyphen">-</span>Kirche</h3>
+          <h3 aria-label="St.-Kilian-Kirche">St.<span class="hyphen" aria-hidden="true"></span>Kilian<span class="hyphen" aria-hidden="true"></span>Kirche</h3>
           <p class="time" data-i18n="time">13:45 Uhr</p>
           <address>Ludwigsburger Str. 68<br>74080 Heilbronn-Böckingen</address>
           <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=St.-Kilian-Kirche%2C%20Ludwigsburger%20Str.%2068%2C%2074080%20Heilbronn" data-i18n="route">Route öffnen</a>
