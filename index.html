@@ -49,27 +49,27 @@
     padding-right: max(16px, env(safe-area-inset-right, 0px));
   }
 
-  /* Schleierkraut: fest an den Bildschirmecken, bewegt sich mit dem Scrollen und wiegt sich leicht */
+  /* Schleierkraut: fest an den Bildschirmecken und wiegt sich leicht */
   .fx { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-  .fl { position: absolute; transform: translate3d(0, calc(var(--py, 0) * var(--k, 0) * 1px), 0); }
+  .fl { position: absolute; }
   .fl i {
     display: block; width: 100%; height: 100%;
     background-repeat: no-repeat; background-size: 100% 100%;
     animation: grow 1.6s ease-out both, sway var(--dur, 9s) ease-in-out var(--del, 0s) infinite alternate;
   }
-  .fl.tl { top: 0; left: 0; --k: -.04; width: calc(var(--fw) * 665 / 739 * 1.02); aspect-ratio: 665 / 700; }
+  .fl.tl { top: 0; left: 0; width: calc(var(--fw) * 665 / 739 * 1.02); aspect-ratio: 665 / 700; }
   .fl.tl i { background-image: var(--img-tl); transform-origin: 0 0; --dur: 10s; }
-  .fl.br { bottom: 0; right: 0; --k: .04; width: calc(var(--fw) * 679 / 739 * 1.02); aspect-ratio: 679 / 941; }
+  .fl.br { bottom: 0; right: 0; width: calc(var(--fw) * 679 / 739 * 1.02); aspect-ratio: 679 / 941; }
   .fl.br i { background-image: var(--img-br); transform-origin: 100% 100%; --dur: 12s; --del: -3s; }
   .fl.tr, .fl.bl { scale: -1 1; }
-  .fl.tr { top: 0; right: 0; --k: -.06; width: calc(var(--fw) * 665 / 739 * .55); aspect-ratio: 665 / 700; }
+  .fl.tr { top: 0; right: 0; width: calc(var(--fw) * 665 / 739 * .55); aspect-ratio: 665 / 700; }
   .fl.tr i { background-image: var(--img-tl); transform-origin: 100% 0; --dur: 8s; --del: -5s; }
-  .fl.bl { bottom: 0; left: 0; --k: .06; width: calc(var(--fw) * 679 / 739 * .5); aspect-ratio: 679 / 941; }
+  .fl.bl { bottom: 0; left: 0; width: calc(var(--fw) * 679 / 739 * .5); aspect-ratio: 679 / 941; }
   .fl.bl i { background-image: var(--img-br); transform-origin: 0 100%; --dur: 11s; --del: -7s; }
   @keyframes sway { from { scale: 1; } to { scale: 1.03; } }
   @keyframes grow { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: scale(1); } }
   main, .foot { position: relative; z-index: 1; }
-  @media (prefers-reduced-motion: reduce) { .fl i { animation: none; } .fl { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .fl i { animation: none; } }
 
   /* Titelbereich */
   .hero {
@@ -293,8 +293,7 @@
 
   @media (max-width: 639px) {
     .places { grid-template-columns: minmax(0, 1fr); gap: 0; }
-    .place + .place { margin-top: 2.6rem; padding-top: 2.6rem; position: relative; }
-    .place + .place::before { content: ""; position: absolute; top: 0; left: 50%; width: 3.2rem; height: 1px; transform: translateX(-50%); background: var(--gold-soft); }
+    .place + .place { margin-top: 2.6rem; padding-top: 2.6rem; }
     .hero { padding-block: 2.5rem 4rem; }
   }
   @media (min-width: 640px) { :root { --fw: 52vw; } .hero { min-height: max(100svh, 640px); } }
@@ -378,13 +377,6 @@
 </footer>
 
 <script>
-  // Schleierkraut folgt dem Scrollen leicht versetzt
-  (function parallax() {
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    var fx = document.querySelector(".fx"), tick = false;
-    function upd() { tick = false; fx.style.setProperty("--py", Math.min(window.scrollY, 1400)); }
-    window.addEventListener("scroll", function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
-  })();
   // Hier den Link zum geteilten Album eintragen (z. B. Google Fotos, Dropbox oder iCloud mit Upload-Freigabe).
   var ALBUM_URL = "";
 
